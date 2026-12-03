@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a synthetic four-tier supply chain, audit data quality and trace disruption exposure.">
+  <title>Supply Chain Transparency | HOPn prototype</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap bar"><a href="#main" class="brand"><span>↳</span> Supply Chain Transparency</a><nav aria-label="Sections"><a href="#network">Network</a><a href="#quality">Data quality</a><a href="#disruption">Disruption</a><a href="#query">Ask</a></nav></div></header>
+  <main id="main" class="wrap">
+    <div class="hero"><p class="eyebrow">HOPn internship prototype · Synthetic data</p><h1>Trace risk across four tiers.</h1><p>Follow materials from source to customer, inspect the evidence, and simulate a supplier disruption.</p><div id="metrics" class="metrics"></div></div>
+    <section id="network" class="panel">
+      <div class="heading"><div><h2>Supply network</h2><p>Select a company to inspect its connections and their provenance.</p></div><div class="legend"><span>■</span> Flagged link <span class="orange">■</span> Impacted company</div></div>
+      <div class="scroll"><div id="graph"></div></div>
+      <div id="selection" class="selection" aria-live="polite"></div>
+    </section>
+    <section id="quality" class="panel">
+      <div class="heading"><div><h2>Data quality gate</h2><p>Snapshot evaluated on 3 December 2026. Flagged passes remain in the graph.</p></div><label>Route <select id="route"></select></label></div>
+      <div class="scroll table-box"><table><thead><tr><th>Record</th><th>Type</th><th>Trust</th><th>Route</th><th>Reason codes</th><th>Source / observed</th></tr></thead><tbody id="records"></tbody></table></div><p id="record-count" aria-live="polite"></p>
+    </section>
+    <section id="disruption" class="panel">
+      <div class="heading"><div><h2>Disruption simulator</h2><p>Emit a simulated sanctions signal and trace exposure from the selected supplier.</p></div></div>
+      <div class="controls"><label>Tier 4 supplier<select id="supplier"></select></label><label>Signal<select id="signal"><option value="verified">Register match · 95/100</option><option value="rumor">Unverified report · 35/100</option></select></label><button id="emit">Emit event</button></div>
+      <div id="event-status" class="selection" role="status">Waiting for an event.</div>
+      <div id="impact"></div>
+      <details><summary>Event log</summary><ol id="event-log"></ol></details>
+    </section>
+    <section id="query" class="panel">
+      <h2>Ask about a region</h2><p>Find products with material dependencies in a named region.</p>
+      <form id="question-form" class="controls"><label class="question">Question<input id="question" value="Which of our products depend on materials from region Copperbelt?" required></label><button>Ask</button></form>
+      <div id="answer" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap">Synthetic records and simulated events. All changes are local to this browser tab.</footer>
+</body>
+</html>
