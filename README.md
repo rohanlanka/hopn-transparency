@@ -4,7 +4,7 @@ A browser-based prototype for the HOPn internship exercise. It generates a synth
 
 ## Run locally
 
-Requires Node.js 20+ and a modern browser. There are no package dependencies or environment secrets.
+Requires Node.js 24 and a modern browser. There are no package dependencies. The public demo needs no credentials. The workspace uses a local SQLite database by default.
 
 ```sh
 node serve.mjs
@@ -13,9 +13,38 @@ node --test
 
 Open http://127.0.0.1:3000. You can also use `npm start` and `npm test`.
 
+Open **Workspace** and sign up with an invented address ending in `@example.test` and a password of at least 12 characters. This creates a separate organisation loaded with synthetic fixtures. On a fresh database, set `HOPN_DEMO_A_PASSWORD` and `HOPN_DEMO_B_PASSWORD` for the seeded administrator accounts `admin-a@example.test` and `admin-b@example.test`. Keep credentials separate and provide them securely to authorised reviewers.
+
 ## Deploy to Vercel
 
-Push this directory to a GitHub repository. Import that repository into Vercel, using this directory as the project root and **Other** as the framework preset. The checked-in configuration serves `public/` directly. No build, install, environment variables, or database are needed. Alternatively, run `vercel deploy --prod` here with an authenticated Vercel CLI. Verify the production URL from a signed-out browser and keep the deployment active for at least seven days after submission.
+Import the repository into Vercel using **Other** and Node.js 24. The configuration serves `public/` and routes workspace API requests to the Node function. Provision a durable Upstash Redis database and set the variables below before deploying. Production fails closed if storage is unavailable. Test the changes on a separate deployment before promoting them to the demo's production domain.
+
+| Environment variable | Purpose |
+|---|---|
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Required for Vercel. Redis HTTPS endpoint and server-side token. |
+| `HOPN_STORAGE_KEY` | Optional Redis state key. Use separate values for preview and production. |
+| `HOPN_PUBLIC_URL` | Canonical HTTPS URL used in invitation links. |
+| `HOPN_DEMO_A_PASSWORD`, `HOPN_DEMO_B_PASSWORD` | Optional seeded administrator credentials. Set before the first API request to a fresh database. |
+| `RESEND_API_KEY`, `HOPN_MAIL_FROM`, `HOPN_TEST_MAILBOX` | Optional invitation delivery to one authorised test mailbox. Configure a verified sender and use a non-personal team test mailbox. With mail disabled or unavailable, the admin receives a copyable, single-use test link. |
+| `HOPN_DB_PATH` | Optional local SQLite path. Defaults to `hopn.sqlite` and is ignored by Redis deployments. |
+
+### Input formats
+
+The approved workspace accepts synthetic JSON through its record editor and bounded bulk import. Import an array of 1–200 record objects. Each record supports `kind`, `id`, `source`, and `observedAt` in UTC ISO 8601 format with seconds. The kind-specific references and fields are defined in [the ontology](ARCHITECTURE.md) and [fixture generator](public/model.mjs). For example:
+
+```json
+[{"kind":"org","id":"EXAMPLE-SUPPLIER","name":"Example Synthetic Supplier","region":"Copperbelt","source":"Synthetic sample","observedAt":"2026-12-06T10:00:00Z"}]
+```
+
+Sign-up and manual imports are for synthetic testing. CSV/Excel mapping, partner REST/webhooks and the EU public connector are in Step 2. Google sign-in is optional and is outside this implementation.
+
+### Tenant-isolation verification
+
+Run `node --test`. The [HTTP integration test](tests/workspace.test.mjs) signs into both seeded organisations, then verifies that Tenant A cannot read, edit, import into, query, or run a scenario against Tenant B. It attempts to reuse a Tenant B record ID under Tenant A, and finally checks that Tenant B's records and scenarios remain intact. A second test verifies invitation redemption, role checks, quarantine review, audit entries, and storage persistence across restart.
+
+### Workspace limits
+
+The demo stores a bounded versioned document in SQLite or Redis. Updates use compare-and-swap to avoid lost writes. For larger workloads, split data by tenant into indexed tables and move off request-time graph rebuilding. The prototype retains the most recent 500 audit entries and 40 scenarios per organisation. An Admin can approve a threshold-based quarantine. Underlying integrity problems must be repaired first. Any record edits clear its previous decision and rerun checks. No simulated record or scenario triggers external action.
 
 ## Demonstration
 
