@@ -21,7 +21,7 @@ Import the repository into Vercel using **Other** and Node.js 24. The configurat
 
 | Environment variable | Purpose |
 |---|---|
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Required for Vercel. Redis HTTPS endpoint and server-side token. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Set automatically by the Vercel Upstash integration. Standalone Upstash can use `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` instead. |
 | `HOPN_STORAGE_KEY` | Optional Redis state key. Use separate values for preview and production. |
 | `HOPN_PUBLIC_URL` | Canonical HTTPS URL used in invitation links. |
 | `HOPN_DEMO_A_PASSWORD`, `HOPN_DEMO_B_PASSWORD` | Optional seeded administrator credentials. Set before the first API request to a fresh database. |

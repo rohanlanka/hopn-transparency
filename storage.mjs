@@ -1,9 +1,11 @@
 export async function makeStore(env = process.env) {
-  const key = env.HOPN_STORAGE_KEY || 'hopn:step-one:v1';
-  if (env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
+  const key = env.HOPN_STORAGE_KEY || 'hopn:step-one:v1:' + (env.VERCEL_ENV || 'local');
+  const url = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL;
+  const token = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN;
+  if (url && token) {
     async function command(args) {
-      const response = await fetch(env.UPSTASH_REDIS_REST_URL, {
-        method: 'POST', headers: { Authorization: 'Bearer ' + env.UPSTASH_REDIS_REST_TOKEN, 'Content-Type': 'application/json' },
+      const response = await fetch(url, {
+        method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
         body: JSON.stringify(args), signal: AbortSignal.timeout(6000)
       });
       if (!response.ok) throw new Error('Storage request failed');
@@ -18,7 +20,7 @@ export async function makeStore(env = process.env) {
         '1', key, old ?? '', next]))
     };
   }
-  if (env.VERCEL || env.UPSTASH_REDIS_REST_URL || env.UPSTASH_REDIS_REST_TOKEN) throw new Error('Persistent storage is not configured');
+  if (env.VERCEL || url || token) throw new Error('Persistent storage is not configured');
   const { DatabaseSync } = await import('node:sqlite');
   const db = new DatabaseSync(env.HOPN_DB_PATH || 'hopn.sqlite');
   db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL)');
