@@ -1,12 +1,16 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
+import { createApi } from './backend.mjs';
+import { makeStore } from './storage.mjs';
 
 const types = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript' };
-const files = new Set(['/index.html', '/style.css', '/app.mjs', '/model.mjs']);
+const files = new Set(['/index.html', '/style.css', '/app.mjs', '/model.mjs', '/workspace.html', '/workspace.mjs']);
 const port = Number(process.env.PORT ?? 3000);
+const api = createApi(await makeStore());
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
+  if (pathname.startsWith('/api/')) return api(req, res);
   const file = pathname === '/' ? '/index.html' : pathname;
   if (!files.has(file)) {
     res.writeHead(404).end('Not found');

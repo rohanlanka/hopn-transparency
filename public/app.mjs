@@ -1,4 +1,5 @@
-import { makeDataset, qualityGate, buildGraph, evaluateEvent, answerQuestion } from './model.mjs';
+try {
+const { makeDataset, qualityGate, buildGraph, evaluateEvent, answerQuestion } = await import('./model.mjs');
 
 const $ = id => document.getElementById(id);
 function element(tag, value, className) {
@@ -162,3 +163,7 @@ $('question-form').addEventListener('submit', event => {
     `${answer.products.length} product(s) with accepted graph evidence for ${answer.region}.`));
   if (!answer.error && answer.products.length) renderImpact(container, answer);
 });
+$('demo-status').hidden = true;
+} catch {
+  document.getElementById('demo-status').textContent = 'The demo could not load. Reload this page to try again.';
+}

@@ -9,8 +9,10 @@
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <header class="top"><div class="wrap bar"><a href="#main" class="brand"><span>↳</span> Supply Chain Transparency</a><nav aria-label="Sections"><a href="#network">Network</a><a href="#quality">Data quality</a><a href="#disruption">Disruption</a><a href="#query">Ask</a></nav></div></header>
+  <header class="top"><div class="wrap bar"><a href="#main" class="brand"><span>↳</span> Supply Chain Transparency</a><nav aria-label="Sections"><a href="#network">Network</a><a href="#quality">Data quality</a><a href="#disruption">Disruption</a><a href="#query">Ask</a><a href="./workspace.html">Workspace</a></nav></div></header>
   <main id="main" class="wrap">
+    <noscript><p class="selection">Enable JavaScript to load the graph, quality results, and simulator.</p></noscript>
+    <p id="demo-status" class="selection" role="status">Loading the demo network…</p>
     <div class="hero"><p class="eyebrow">HOPn internship prototype · Synthetic data</p><h1>Trace risk across four tiers.</h1><p>Follow materials from source to customer, inspect the evidence, and simulate a supplier disruption.</p><div id="metrics" class="metrics"></div></div>
     <section id="network" class="panel">
       <div class="heading"><div><h2>Supply network</h2><p>Select a company to inspect its connections and their provenance.</p></div><div class="legend"><span>■</span> Flagged link <span class="orange">■</span> Impacted company</div></div>

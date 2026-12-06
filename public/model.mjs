@@ -66,7 +66,7 @@ const routes = ['Pass', 'Pass with flag', 'Quarantine', 'Reject'];
 const date = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value) &&
   Number.isFinite(Date.parse(value)) && new Date(value).toISOString().replace('.000Z', 'Z') === value;
 
-export function qualityGate(rows, asOf = AS_OF) {
+export function qualityGate(rows, asOf = AS_OF, routeRecord) {
   const ids = new Map();
   const names = new Map();
   const results = rows.map(record => ({ record, score: 100, route: 'Pass', reasons: [] }));
@@ -133,6 +133,15 @@ export function qualityGate(rows, asOf = AS_OF) {
         issue(result, 'SUPPLY_LINEAGE_MISMATCH', 50, 2);
       }
     }
+  }
+  if (routeRecord) {
+    results.forEach((result, index) => {
+      const route = routeRecord(result, index);
+      if (route !== result.route) {
+        result.reasons.push('WORKSPACE_ROUTING');
+        result.route = route;
+      }
+    });
   }
   let changed;
   do {

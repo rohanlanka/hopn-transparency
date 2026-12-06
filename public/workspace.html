@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>HOPn workspace</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./workspace.mjs"></script></head>
+<body><header class="top"><div class="wrap bar"><a class="brand" href="./">↳ Supply Chain Transparency</a><nav><a href="./">Public demo</a></nav></div></header>
+<main class="wrap">
+  <div class="hero"><p class="eyebrow">Synthetic data · Step 1</p><h1>Organisation workspace</h1></div>
+  <noscript><p class="selection">Enable JavaScript to use the workspace.</p></noscript>
+  <p id="status" class="selection" role="status">Connecting to the workspace…</p>
+  <section id="auth" class="panel" hidden>
+    <h2>Sign in or create a test workspace</h2>
+    <form id="auth-form" class="controls">
+      <label>Email<input name="email" type="email" autocomplete="username" required placeholder="you@example.test"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+      <label>New organisation name<input name="name" maxlength="100"></label>
+      <button value="login">Sign in</button><button value="signup">Create test workspace</button>
+      <button id="accept" value="accept" hidden>Accept invitation</button>
+    </form>
+  </section>
+  <section id="workspace" hidden>
+    <div class="panel controls">
+      <label>Organisation<select id="org"></select></label><span id="role"></span><button id="logout">Sign out</button>
+    </div>
+    <section class="panel"><h2>Supply network</h2><p>Accepted supply links and their provenance.</p><div id="network-view"></div></section>
+    <section class="panel"><h2>Data quality</h2><label>Route<select id="filter"><option>All</option><option>Pass</option><option>Pass with flag</option><option>Quarantine</option><option>Reject</option></select></label><div id="quality-view"></div></section>
+    <section class="panel"><h2>Scenarios</h2><p>Simulated evidence. Scenarios never trigger automatic actions.</p>
+      <form class="controls" id="simulate"><label>Supplier<select id="supplier" required></select></label><label>Signal<select name="signal"><option value="verified">Register match</option><option value="rumor">Unverified report</option></select></label><button>Run simulation</button></form>
+      <div id="scenarios"></div>
+      <form id="ask" class="controls"><label class="question">Region question<input name="question" value="Which products depend on materials from region Copperbelt?" required></label><button>Ask</button></form><div id="answer" aria-live="polite"></div>
+    </section>
+    <section id="editor" class="panel" hidden>
+      <h2>Records and quarantine</h2>
+      <form class="controls" id="edit"><label class="question">Selected record JSON<textarea name="record" rows="8" required></textarea></label><button>Save record</button></form>
+      <form class="controls" id="import"><label class="question">Synthetic JSON records<textarea name="records" rows="4" placeholder="JSON array" required></textarea></label><button>Import records</button></form>
+      <form class="controls" id="review"><label>Decision<select name="state" id="decision"><option value="proposed">Propose decision</option><option class="admin-only" value="approved">Approve</option><option class="admin-only" value="rejected">Reject</option></select></label><label class="question">Reason<input name="note" maxlength="400" required></label><button>Save decision</button></form>
+    </section>
+    <section id="admin" class="panel" hidden>
+      <h2>Administration</h2>
+      <form class="controls" id="settings"><label>Organisation name<input name="name" maxlength="100" required></label><label>Pass<input name="pass" type="number" min="0" max="100" required></label><label>Pass with flag<input name="flag" type="number" min="0" max="100" required></label><label>Quarantine<input name="quarantine" type="number" min="0" max="100" required></label><button>Save settings</button></form>
+      <h3>Members</h3><div id="members"></div>
+      <form class="controls" id="invite"><label>Invite email<input name="email" type="email" required></label><label>Role<select name="role"><option>Viewer</option><option>Analyst</option><option>Admin</option></select></label><button>Create invitation</button></form>
+      <div id="invite-result"></div><h3>Audit log</h3><div id="audit-log"></div>
+    </section>
+  </section>
+</main></body></html>
